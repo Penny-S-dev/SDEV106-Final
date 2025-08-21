@@ -1,0 +1,242 @@
+html{
+    background-color:lightcyan;
+}
+
+#aboutpage{   
+    display: grid;
+    grid-template-columns: 1fr 3fr 4fr;
+    grid-template-rows: 7.5rem 20rem 20rem 10rem 5rem;
+    grid-template-areas: "head head head"
+                        "nav pic about"
+                        "nav pic about"
+                        "nav pic contact"
+                        "foot foot foot";
+}
+
+#portfolio{
+    display:grid;
+    grid-template-columns: 1fr 3.5fr 3.5fr;
+    grid-template-rows: 7.5rem 50rem 5rem;
+    grid-template-areas:"head head head"
+                        "nav examples gallery"
+                        "foot foot foot";
+}
+
+#resume{
+    display:grid;
+    grid-template-columns: 1fr 3.5fr 3.5fr;
+    grid-template-rows: 7.5rem 20rem 30rem 5rem;
+    grid-template-areas:"head head head"
+                        "nav school school"
+                        "nav skills exp"
+                        "foot foot foot";
+}
+div{
+    margin:5px;
+}
+.label{
+    background-color:white;
+    border-bottom: lightblue solid 1px;
+    padding: 5px;
+    margin-top:0;
+    text-align:center;
+    border-radius: 0.5rem;
+}
+header{
+    outline: black solid 1px;
+    background:white;
+    margin:5px;
+    grid-area:head;
+    text-align:center;
+    font-size:2rem;
+    border-radius: 0.5rem;
+}
+nav{
+    grid-area:nav;
+    display:flex;
+    flex-direction:column;
+    outline: black 1px solid;
+    ul{
+        list-style:none;
+        display:flex;
+        flex-direction:column;
+        flex-grow:1;
+        justify-content:space-around;
+        li{    
+            border-radius: 0.5rem;
+            height:7.5rem;
+            color:lightblue;
+            background-color:black;
+            text-align:center;
+            align-content:center;
+            margin: 3rem;
+            padding: 1rem;
+            text-decoration:none;
+            font-size: 18pt;
+            font-family:serif;
+        }
+        a{
+            text-decoration:none;
+        }
+        .current{
+            background-color:grey;
+        }
+    }
+}
+img{
+    display:flex;
+    min-width: 10px;
+    min-height: 10px;
+    max-width: 70%;
+    max-height: 70%;
+}
+.contentbox{
+    display:flex;
+    flex-direction:row;
+    max-height:80%;
+    p{
+        background:white;
+        outline: black solid 1px;
+        margin:10px;
+        padding: 10px;
+        width:50%;
+    }
+}
+#selfpic{
+    display: flex;
+    min-width:10px;
+    align-self: center;
+    justify-self:center;
+    padding: 5px;
+    grid-area:pic;
+    border-radius: 0.5rem;
+}
+#about{
+    grid-area:about;
+    outline: black solid 1px;
+    margin: 5px;
+    border-radius: 0.5rem;
+}
+#contact{
+    outline: black solid 1px;
+    grid-area:contact;
+    margin:5px;
+    border-radius: 0.5rem;
+}
+#examples{
+    grid-area:examples;
+    outline: black solid 1px;
+    p{
+        background:white;
+        margin:3px;
+    }
+    
+}
+#gallery{
+    grid-area:gallery;
+    outline:black solid 1px;
+    display:flex;
+    flex-direction:column;
+    align-items: center;
+    img{
+        margin:5px;
+        height:50%;
+        width:190%;
+    }
+
+}
+#education{
+    grid-area:school;
+    outline:black solid 1px;
+}
+#skills{
+    grid-area:skills;
+    outline:black solid 1px;
+    ul{
+        display:flex;
+        flex-direction:column;
+        justify-content: space-between;
+        background:white;
+        margin:5px;
+        height:80%;
+    }
+}
+#experience{
+    grid-area: exp;
+    outline:black solid 1px;
+    ul{
+        display:flex;
+        flex-direction:column;
+        justify-content: space-between;
+        background:white;
+        margin:5px;
+        height:80%;
+    }
+}
+#logo{
+    display:flex;
+    height:stretch;
+}
+footer{
+    grid-area:foot;
+    text-align:center;
+    color:slategrey;
+}
+
+@media only screen and (orientation:portrait){
+    #aboutpage{
+        display:grid;
+        overflow:scroll;
+        grid-template-rows: 7em 10em 30em 80em 5em;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "head head"
+                             "nav nav"
+                             "pic about"
+                             "contact about"
+                             "foot foot";
+    }
+    #resume{
+        display:grid;
+        overflow:scroll;
+        grid-template-columns:1fr;
+        grid-template-rows: 7em 10em 50em 50em 50em 5em;
+        grid-template-areas:"head"
+                            "nav"
+                            "school"
+                            "skills"
+                            "exp"
+                            "foot";
+
+    }
+    #portfolio{
+        display:grid;
+        overflow:scroll;
+        grid-template-columns:1fr;
+        grid-template-rows: 7em 10em 80em 80em 5em;
+        grid-template-areas:"head"
+                            "nav"
+                            "examples"
+                            "gallery"
+                            "foot";
+
+    }
+    nav{
+        overflow:auto;
+        p{
+            margin:0
+        }
+        ul{
+            margin-top:0;
+            justify-content:space-between;
+            flex-direction: row;
+            li{
+                height:1em;
+                width:10rem;
+            }
+        }
+    }
+    #gallery{
+        display:flex;
+        flex-direction:row;
+}
+}
